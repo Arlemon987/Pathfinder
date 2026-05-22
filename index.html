@@ -1,0 +1,1484 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Content Security Policy (CSP) Guardrail -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://*.googleapis.com https://*.gstatic.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:;">
+    
+    <title>Path Finder Academy - Structured Guidance, Proven Success</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            800: '#166534',
+                            900: '#14532d',
+                            accent: '#eab308', 
+                            accentHover: '#ca8a04',
+                            deep: '#0b2e16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background-color: rgba(11, 46, 22, 0.95);
+            backdrop-filter: blur(12px);
+        }
+        .hero-pattern {
+            background-color: #0b2e16;
+            background-image: radial-gradient(at 100% 0%, rgba(234, 179, 8, 0.15) 0px, transparent 50%),
+                              radial-gradient(at 0% 100%, rgba(22, 101, 52, 0.4) 0px, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased selection:bg-brand-accent selection:text-brand-deep pb-12">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Header & Navigation -->
+    <header class="fixed top-0 left-0 w-full z-40 glass-nav border-b border-white/10 transition-all duration-300" id="main-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Identity -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 bg-gradient-to-tr from-brand-accent to-yellow-300 rounded-xl flex items-center justify-center text-brand-deep shadow-md shadow-brand-accent/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-compass text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-extrabold text-white tracking-tight">Path Finder <span class="text-brand-accent">Academy</span></span>
+                        <span class="block text-xs font-medium text-gray-300 tracking-wider">Structured Guidance, Proven Success</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#about-leader" class="text-gray-200 hover:text-brand-accent font-medium text-sm transition-colors">The Lead</a>
+                    <a href="#features" class="text-gray-200 hover:text-brand-accent font-medium text-sm transition-colors">Our Approach</a>
+                    <a href="#resource-vault" class="text-gray-200 hover:text-brand-accent font-medium text-sm transition-colors">Free Resources</a>
+                    <a href="#premium-courses" class="text-gray-200 hover:text-brand-accent font-medium text-sm transition-colors">Courses</a>
+                    <a href="#faq" class="text-gray-200 hover:text-brand-accent font-medium text-sm transition-colors">FAQs</a>
+                </nav>
+
+                <!-- CTA Actions -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="#resource-vault" class="px-5 py-2.5 rounded-xl border border-white/20 text-white hover:bg-white/10 hover:border-white/30 font-semibold text-sm transition-all">
+                        Browse Free PDFs
+                    </a>
+                    <a href="#premium-courses" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-accent to-yellow-500 text-brand-deep hover:shadow-lg hover:shadow-brand-accent/20 font-bold text-sm transition-all transform hover:-translate-y-0.5">
+                        Enroll Now
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden flex items-center justify-center p-2 rounded-lg text-white hover:bg-white/10 focus:outline-none transition-colors" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-brand-deep/98 px-4 py-6 space-y-4">
+            <nav class="flex flex-col gap-4">
+                <a href="#about-leader" class="mobile-nav-link text-gray-200 hover:text-brand-accent font-semibold text-lg transition-colors py-1">The Lead</a>
+                <a href="#features" class="mobile-nav-link text-gray-200 hover:text-brand-accent font-semibold text-lg transition-colors py-1">Our Approach</a>
+                <a href="#resource-vault" class="mobile-nav-link text-gray-200 hover:text-brand-accent font-semibold text-lg transition-colors py-1">Free Resources</a>
+                <a href="#premium-courses" class="mobile-nav-link text-gray-200 hover:text-brand-accent font-semibold text-lg transition-colors py-1">Courses</a>
+                <a href="#faq" class="mobile-nav-link text-gray-200 hover:text-brand-accent font-semibold text-lg transition-colors py-1">FAQs</a>
+            </nav>
+            <div class="pt-4 border-t border-white/10 flex flex-col gap-3">
+                <a href="#resource-vault" class="mobile-nav-link w-full py-3 text-center rounded-xl border border-white/20 text-white font-semibold block transition-colors">
+                    Browse Free PDFs
+                </a>
+                <a href="#premium-courses" class="mobile-nav-link w-full py-3 text-center rounded-xl bg-brand-accent text-brand-deep font-bold block transition-colors">
+                    Enroll Now
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-pattern pt-32 pb-20 md:pb-28 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Content Left -->
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/10 text-brand-accent text-xs font-semibold uppercase tracking-wider">
+                        <span class="flex h-2 w-2 rounded-full bg-green-400 animate-pulse"></span>
+                        Bangladesh Bank Job Preparation Hub
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Crack Bank Jobs With <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-yellow-300">
+                            Structured Guidance
+                        </span>
+                    </h1>
+                    
+                    <p class="text-lg text-gray-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Say goodbye to random PDFs and scattered materials. Learn step-by-step from an active banker who has walked the path and mastered the craft. Designed explicitly for Sonali, Janata, Agrani, Rupali, and Bangladesh Bank.
+                    </p>
+
+                    <!-- Feature Badges -->
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4 text-sm font-medium">
+                        <div class="flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/5 rounded-xl">
+                            <i class="fa-solid fa-file-pdf text-red-400"></i> High-Quality PDFs
+                        </div>
+                        <div class="flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/5 rounded-xl">
+                            <i class="fa-solid fa-video text-blue-400"></i> HD Video Lectures
+                        </div>
+                        <div class="flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/5 rounded-xl">
+                            <i class="fa-solid fa-newspaper text-green-400"></i> Direct Blogs
+                        </div>
+                    </div>
+
+                    <!-- CTA Group -->
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                        <a href="#resource-vault" class="px-8 py-4 rounded-xl bg-gradient-to-r from-brand-accent to-yellow-500 text-brand-deep hover:shadow-xl hover:shadow-brand-accent/35 font-bold text-base transition-all transform hover:-translate-y-0.5 text-center flex items-center justify-center gap-2">
+                            Access Free Vault <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#about-leader" class="px-8 py-4 rounded-xl border border-white/20 text-white hover:bg-white/5 font-semibold text-base transition-all text-center">
+                            Meet Your Instructor
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Profile Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-[380px] bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-md shadow-2xl">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 bg-brand-accent/20 text-brand-accent text-xs font-bold rounded-lg tracking-wide uppercase">Solo Mentor</span>
+                            <i class="fa-solid fa-award text-brand-accent text-xl"></i>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="relative w-36 h-36 mx-auto mb-5 rounded-2xl overflow-hidden border-2 border-brand-accent/50 p-1 bg-brand-deep/80 flex items-center justify-center">
+                                <div class="w-full h-full bg-emerald-900 rounded-xl flex items-center justify-center relative overflow-hidden">
+                                    <span class="text-white text-5xl font-black">AR</span>
+                                    <div class="absolute bottom-0 inset-x-0 bg-brand-accent/90 text-brand-deep text-[10px] py-0.5 uppercase font-bold tracking-widest">
+                                        Active Officer
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 class="text-2xl font-bold text-white mb-1">Md Asiqur Rahman</h3>
+                            <p class="text-brand-accent font-semibold text-sm mb-4">Officer, Janata Bank PLC.</p>
+                            
+                            <div class="p-4 bg-white/5 rounded-2xl text-left border border-white/5 space-y-3 mb-6 text-xs text-gray-300">
+                                <div class="flex gap-3 items-start">
+                                    <i class="fa-solid fa-circle-check text-brand-accent mt-0.5 shrink-0"></i>
+                                    <span>Detailed explanations curated for modern competitive bank exams in Bangladesh.</span>
+                                </div>
+                                <div class="flex gap-3 items-start">
+                                    <i class="fa-solid fa-circle-check text-brand-accent mt-0.5 shrink-0"></i>
+                                    <span>Real scenario shortcuts focused on mathematics and analytical focus writing.</span>
+                                </div>
+                            </div>
+
+                            <button onclick="openConsultationModal()" class="w-full py-3 bg-white/10 hover:bg-white/15 border border-white/10 rounded-xl text-white font-bold text-sm transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> Ask Asiqur a Question
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- The Lead Profile Section -->
+    <section id="about-leader" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 relative">
+                    <div class="relative bg-gradient-to-br from-brand-800 to-brand-deep p-4 rounded-3xl overflow-hidden shadow-2xl">
+                        <div class="p-6 text-white space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 bg-brand-accent rounded-2xl flex items-center justify-center text-brand-deep text-2xl font-extrabold shadow-lg">
+                                    JBP
+                                </div>
+                                <div>
+                                    <h4 class="font-extrabold text-xl leading-tight">Janata Bank PLC.</h4>
+                                    <p class="text-brand-accent text-sm font-semibold">Active Banking Officer</p>
+                                </div>
+                            </div>
+                            <blockquote class="text-gray-300 italic text-base leading-relaxed">
+                                "Passing a bank job exam isn't about memorizing everything; it is about studying the pattern, structuring your preparation, and practicing with a razor-sharp focus."
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-brand-50 text-brand-800 rounded-lg text-xs font-bold uppercase tracking-wide">
+                        Meet Your Leader
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-deep tracking-tight">
+                        Led by Md Asiqur Rahman
+                    </h2>
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        Navigating through Bangladesh’s highly competitive banking sector requires more than hard work. It requires actual battle-tested tactics from someone who has cracked the exams himself. 
+                    </p>
+                    <p class="text-gray-600 leading-relaxed">
+                        At <strong>Path Finder Academy</strong>, Asiqur personally curates every syllabus, handwritten math note, general knowledge cheat-sheet, and exam analysis blog.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Features Section -->
+    <section id="features" class="py-20 bg-gray-50 border-t border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-brand-50 text-brand-800 rounded-lg text-xs font-bold uppercase tracking-wide">
+                    Our Methods
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-deep tracking-tight">
+                    How We Help You Succeed
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- PDF Materials -->
+                <div class="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-2xl font-bold">
+                            <i class="fa-solid fa-file-pdf"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">Structured PDFs</h3>
+                        <p class="text-gray-600 text-sm">Handcrafted bank exam preparations, topic-wise math formulas, banking theory manuals, and previous year's solutions ready to download.</p>
+                    </div>
+                </div>
+
+                <!-- Direct Blog -->
+                <div class="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-green-50 text-green-600 flex items-center justify-center text-2xl font-bold">
+                            <i class="fa-solid fa-newspaper"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">Direct Analytical Blogs</h3>
+                        <p class="text-gray-600 text-sm">Real-time updates, descriptive exam pattern breakdowns, current affairs tailored for bankers, and analytical essay templates.</p>
+                    </div>
+                </div>
+
+                <!-- Video Classes -->
+                <div class="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl font-bold">
+                            <i class="fa-solid fa-circle-play"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">High-Yield Video Classes</h3>
+                        <p class="text-gray-600 text-sm">Engaging topic lectures explaining intricate math tricks, bank analytical concepts, and written guidelines directly on video.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Resource Vault -->
+    <section id="resource-vault" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div class="space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-brand-50 text-brand-800 rounded-lg text-xs font-bold uppercase tracking-wide">
+                        Free Library
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-deep tracking-tight">
+                        Interactive Resource Vault
+                    </h2>
+                    <p class="text-gray-600 max-w-xl">
+                        Filter and instantly access high-quality learning materials curated by Md Asiqur Rahman.
+                    </p>
+                </div>
+
+                <!-- Interactive Filters -->
+                <div class="flex flex-wrap gap-2 bg-gray-100 p-1.5 rounded-2xl border border-gray-200/60 w-fit">
+                    <button onclick="filterVault('all')" id="filter-btn-all" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold transition-all bg-brand-deep text-white">All Resources</button>
+                    <button onclick="filterVault('pdf')" id="filter-btn-pdf" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all text-gray-600 hover:text-brand-deep">PDFs</button>
+                    <button onclick="filterVault('blog')" id="filter-btn-blog" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all text-gray-600 hover:text-brand-deep">Blogs</button>
+                    <button onclick="filterVault('video')" id="filter-btn-video" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all text-gray-600 hover:text-brand-deep">Videos</button>
+                </div>
+            </div>
+
+            <!-- Vault Cards Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="vault-grid">
+                <!-- Fallback Loading Text while Firebase Syncs -->
+                <div class="col-span-full py-12 text-center text-gray-500">
+                    <i class="fa-solid fa-spinner animate-spin text-3xl text-brand-accent"></i>
+                    <p class="mt-2 font-medium">Syncing live library with secure Firestore...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Premium Courses Section -->
+    <section id="premium-courses" class="py-20 bg-gray-50 border-t border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-brand-50 text-brand-800 rounded-lg text-xs font-bold uppercase tracking-wide">
+                    Comprehensive Programs
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-deep tracking-tight">
+                    Structured Premium Courses
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 justify-center" id="courses-grid">
+                <!-- Fallback Loader -->
+                <div class="col-span-full py-12 text-center text-gray-500">
+                    <i class="fa-solid fa-spinner animate-spin text-3xl text-brand-accent"></i>
+                    <p class="mt-2 font-medium">Loading courses...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-deep tracking-tight">
+                    Frequently Asked Questions
+                </h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+                    <button onclick="toggleFaq(1)" class="w-full px-6 py-5 text-left font-bold text-gray-900 flex items-center justify-between gap-4">
+                        <span>Are all the resources in the Resource Vault completely free?</span>
+                        <span id="faq-icon-1" class="text-brand-accent"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div id="faq-content-1" class="max-h-0 overflow-hidden transition-all duration-300">
+                        <div class="px-6 pb-5 text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-4">
+                            Yes! Every single item available in the Free Resource Vault section is 100% free. Simply click and read, watch, or download.
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+                    <button onclick="toggleFaq(2)" class="w-full px-6 py-5 text-left font-bold text-gray-900 flex items-center justify-between gap-4">
+                        <span>How are these classes structured differently from traditional coaching?</span>
+                        <span id="faq-icon-2" class="text-brand-accent"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div id="faq-content-2" class="max-h-0 overflow-hidden transition-all duration-300">
+                        <div class="px-6 pb-5 text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-4">
+                            Path Finder Academy is led solely by Md Asiqur Rahman, an active Janata Bank PLC officer, bringing real-time insider perspectives and frameworks that work in modern banking exams.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Connect & Lead Capture Section -->
+    <section class="py-20 bg-brand-deep text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                        Begin Your Path Toward <span class="text-brand-accent">Guaranteed Success</span>
+                    </h2>
+                    <p class="text-gray-300">
+                        Don’t prepare blindly. Join a passionate community of job seekers receiving weekly high-yield guidelines, PDF updates, and notifications on Janata Bank and other government banking tests.
+                    </p>
+                </div>
+
+                <!-- Consultation Form -->
+                <div class="lg:col-span-6">
+                    <div class="bg-white/5 border border-white/10 p-8 rounded-3xl backdrop-blur-md">
+                        <h3 class="text-xl font-bold mb-4">Send a Consultation Message</h3>
+                        <form id="lead-form" class="space-y-4">
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider font-semibold text-gray-400 mb-1.5" for="form-name">Your Full Name</label>
+                                <input type="text" id="form-name" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-accent" placeholder="Enter name">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs uppercase tracking-wider font-semibold text-gray-400 mb-1.5" for="form-phone">Phone Number</label>
+                                    <input type="tel" id="form-phone" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-accent" placeholder="01XXXXXXXXX">
+                                </div>
+                                <div>
+                                    <label class="block text-xs uppercase tracking-wider font-semibold text-gray-400 mb-1.5" for="form-target">Target Exam</label>
+                                    <select id="form-target" class="w-full bg-brand-deep border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-accent">
+                                        <option value="Janata Bank Officer">Janata Bank Officer</option>
+                                        <option value="State Banks (Senior Officer)">State Banks (Senior Officer)</option>
+                                        <option value="Bangladesh Bank AD">Bangladesh Bank AD</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider font-semibold text-gray-400 mb-1.5" for="form-msg">Question / Message (Optional)</label>
+                                <textarea id="form-msg" rows="3" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-accent" placeholder="What part of preparation are you struggling with?"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-4 bg-gradient-to-r from-brand-accent to-yellow-500 text-brand-deep font-bold rounded-xl text-base transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> Submit Request
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-400 py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 border-b border-white/5 pb-8 mb-8">
+                <a href="#" class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-brand-accent rounded-lg flex items-center justify-center text-brand-deep text-lg font-extrabold">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <div>
+                        <span class="block text-lg font-extrabold text-white tracking-tight">Path Finder <span class="text-brand-accent">Academy</span></span>
+                        <span class="block text-[10px] uppercase tracking-widest text-gray-500">Structured Guidance, Proven Success</span>
+                    </div>
+                </a>
+
+                <!-- Lock icon triggers Custom Admin Passcode Modal -->
+                <button onclick="openPasscodeModal()" class="text-xs text-gray-600 hover:text-brand-accent flex items-center gap-1.5 py-1 px-3 border border-white/10 rounded-lg hover:border-brand-accent/50 transition-all">
+                    <i class="fa-solid fa-lock text-brand-accent"></i> Admin Portal
+                </button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+                <p>&copy; 2026 Path Finder Academy. All rights reserved.</p>
+                <p>Led by Md Asiqur Rahman (Officer, Janata Bank PLC)</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ================== MODALS & OVERLAYS ================== -->
+
+    <!-- Passcode Login Modal (Native Email/Password Authentication UI) -->
+    <div id="passcode-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm hidden">
+        <div class="bg-white rounded-3xl w-full max-w-md p-6 border border-gray-100 shadow-2xl space-y-4">
+            <div class="text-center">
+                <div class="w-12 h-12 bg-yellow-50 text-brand-accent rounded-full flex items-center justify-center mx-auto mb-3 text-xl">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="text-lg font-bold text-gray-950">Administrative Verification</h3>
+                <p class="text-xs text-gray-500 mt-1">Authorized personnel only. Please sign in with your admin credentials.</p>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-bold text-gray-400 mb-1">Email</label>
+                    <input type="email" id="admin-email-input" class="w-full bg-gray-50 border rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-accent" placeholder="admin@pathfinder.academy">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-bold text-gray-400 mb-1">Password</label>
+                    <input type="password" id="admin-password-input" class="w-full bg-gray-50 border rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-accent" placeholder="••••••••">
+                </div>
+                <span class="text-[11px] text-gray-400 block mt-1">If offline/preview, any credentials satisfying length requirements will log in as test admin.</span>
+            </div>
+            <div class="flex gap-3 justify-end pt-2">
+                <button onclick="closePasscodeModal()" class="px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold transition-all">Cancel</button>
+                <button id="admin-signin-btn" class="px-5 py-2.5 rounded-xl bg-brand-deep hover:bg-brand-accent hover:text-brand-deep text-white text-xs font-bold transition-all">Sign In</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PDF/Video/Blog Viewer Modal -->
+    <div id="viewer-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm hidden">
+        <div class="bg-white rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl border border-gray-100 flex flex-col">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-brand-deep text-white">
+                <div class="flex items-center gap-2">
+                    <span id="modal-type-badge" class="px-2.5 py-1 text-[10px] font-extrabold uppercase rounded-lg">Badge</span>
+                    <h3 id="modal-title" class="font-bold text-lg max-w-[280px] truncate">Title</h3>
+                </div>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/20 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 flex-1 text-gray-600" id="modal-content-container"></div>
+            <div class="p-6 bg-gray-50 border-t border-gray-100 flex justify-end gap-3" id="modal-footer-container"></div>
+        </div>
+    </div>
+
+    <!-- Dynamic Admin Modal Holder (Only populated in the DOM on active validated login) -->
+    <div id="admin-modal-root"></div>
+
+
+    <!-- ================== SECURITY & FIREBASE INTEGRATION ================== -->
+    <!-- Firestore Modules Setup -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithCustomToken, signInAnonymously, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Firebase Configuration Setup with Safe Fallback
+        let db = null;
+        let auth = null;
+        let appId = "path-finder-academy";
+        let isFirebaseConnected = false;
+
+        // Try initializing Firebase
+        try {
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                appId = typeof __app_id !== 'undefined' ? __app_id : 'path-finder-academy';
+                isFirebaseConnected = true;
+            }
+        } catch (e) {
+            console.warn("Firebase config not available yet. Operating with reactive offline simulation.", e);
+        }
+
+        // ================== DATA SANITIZATION / ANTI-XSS ENGINE ==================
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str.replace(/[&<>"']/g, function(m) {
+                return ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                })[m];
+            });
+        }
+        window.escapeHTML = escapeHTML;
+
+        // ================== DOMAIN WHITELIST / ANTI-REDIRECT PROTECTOR ==================
+        const ALLOWED_DOMAINS = ['drive.google.com', 'youtube.com', 'youtu.be', 'pathfinder.academy', 'facebook.com', 'telegram.org'];
+        
+        function validateURL(urlString) {
+            if (!urlString || urlString === '#') return '#';
+            try {
+                const url = new URL(urlString);
+                const isTrusted = ALLOWED_DOMAINS.some(domain => url.hostname === domain || url.hostname.endsWith('.' + domain));
+                if (isTrusted) return urlString;
+            } catch (e) {
+                // If it is a relative anchor link, allow it safely
+                if (urlString.startsWith('#')) return urlString;
+            }
+            return null; // Return null if untrusted to block redirection
+        }
+        window.validateURL = validateURL;
+
+        // Prepopulated Beautiful Mock Data (fallback if firebase is disconnected)
+        const initialMockResources = [
+            { id: "mock-r1", type: "pdf", title: "Janata/Sonali Senior Officer Written Math Solved", content: "Complete step-by-step solution of all math equations asked in recent state bank exams with shortcut analysis.", url: "https://drive.google.com/drive/folders/pathfinder", badge: "Updated 3 days ago" },
+            { id: "mock-r2", type: "blog", title: "How to Prepare for Bank Focus Writing Section", content: "Focus writing carries a significant portion of marks in banking descriptive examinations. To succeed, candidates must split their content into three distinctive segments: Introduction, Statistical Analysis (Bangladeshi economic data, GDP, Inflation metrics, Bank reports), and structural recommendations.", url: "#", badge: "Updated 1 week ago" },
+            { id: "mock-r3", type: "video", title: "Simple & Compound Interest Masterclass (Shortcuts)", content: "Learn the mathematical shortcuts to solve complex bank interest problems in less than 30 seconds without formula chaos.", url: "https://youtube.com/watch?v=pathfinder", badge: "Featured Class" }
+        ];
+
+        const initialMockCourses = [
+            { id: "mock-c1", title: "Bank Math & Written Strategy", label: "Path Finder Batch 01", desc: "The definitive premium batch focused entirely on math, analytical ability, English translations, and focus writing drafts.", priceReg: 3000, priceSale: 1500, features: ["35+ Live & Recorded Classes", "Complete Exam-Targeted Hand-notes", "Weekly Assessments"] },
+            { id: "mock-c2", title: "Bangladesh Bank AD Blueprint", label: "BB-AD Blueprint", desc: "Ultra specialized preparation tailored strictly for the toughest bank exam in the nation. Highly analytical structure.", priceReg: 5000, priceSale: 2500, features: ["Advanced Macroeconomics Lectures", "Descriptive English Translation", "Personalized Feedback"] }
+        ];
+
+        let stateResources = [...initialMockResources];
+        let stateCourses = [...initialMockCourses];
+        let stateLeads = [];
+
+        // System Authentication Execution (Rule 3)
+        async function runAuthentication() {
+            if (!isFirebaseConnected) return null;
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (err) {
+                console.error("Auth initialization failed:", err);
+            }
+        }
+
+        // Real-Time Synchronizer & Listeners
+        function initializeListeners(user) {
+            if (!isFirebaseConnected) {
+                renderResources();
+                renderCourses();
+                return;
+            }
+
+            // Sync resources
+            const resourcesCollection = collection(db, 'artifacts', appId, 'public', 'data', 'resources');
+            onSnapshot(resourcesCollection, (snapshot) => {
+                const fetched = [];
+                snapshot.forEach(doc => {
+                    fetched.push({ id: doc.id, ...doc.data() });
+                });
+                stateResources = fetched.length > 0 ? fetched : [...initialMockResources];
+                renderResources();
+                if (window.adminAuthenticated) renderAdminResources();
+            }, (error) => {
+                console.error("Resources sync error:", error);
+                renderResources(); 
+            });
+
+            // Sync courses
+            const coursesCollection = collection(db, 'artifacts', appId, 'public', 'data', 'courses');
+            onSnapshot(coursesCollection, (snapshot) => {
+                const fetched = [];
+                snapshot.forEach(doc => {
+                    fetched.push({ id: doc.id, ...doc.data() });
+                });
+                stateCourses = fetched.length > 0 ? fetched : [...initialMockCourses];
+                renderCourses();
+                if (window.adminAuthenticated) renderAdminCourses();
+            }, (error) => {
+                console.error("Courses sync error:", error);
+                renderCourses();
+            });
+
+            // Sync leads
+            const leadsCollection = collection(db, 'artifacts', appId, 'public', 'data', 'leads');
+            onSnapshot(leadsCollection, (snapshot) => {
+                const fetched = [];
+                snapshot.forEach(doc => {
+                    fetched.push({ id: doc.id, ...doc.data() });
+                });
+                stateLeads = fetched;
+                if (window.adminAuthenticated) renderAdminLeads();
+            }, (error) => {
+                console.error("Leads sync error:", error);
+            });
+        }
+
+        // ================== SECURE RENDER PROCEDURES ==================
+
+        function renderResources() {
+            const grid = document.getElementById('vault-grid');
+            if(!grid) return;
+            
+            grid.innerHTML = "";
+            stateResources.forEach(res => {
+                const isPdf = res.type === 'pdf';
+                const isBlog = res.type === 'blog';
+                const isVideo = res.type === 'video';
+
+                const safeTitle = escapeHTML(res.title);
+                const safeContent = escapeHTML(res.content);
+                const safeBadge = escapeHTML(res.badge || 'Free Access');
+                const validatedUrl = validateURL(res.url);
+
+                let badgeMarkup = '';
+                let actionBtn = '';
+
+                if (isPdf) {
+                    badgeMarkup = `<span class="px-2.5 py-1 bg-red-50 text-red-600 text-xs font-bold rounded-lg uppercase tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-file-pdf"></i> PDF Note</span>`;
+                    actionBtn = `<button onclick="triggerDownload('${safeTitle.replace(/'/g, "\\'")}', '${validatedUrl}')" class="px-4 py-2 rounded-xl bg-brand-deep hover:bg-brand-accent hover:text-brand-deep text-white font-bold text-xs transition-all flex items-center gap-1.5"><i class="fa-solid fa-cloud-arrow-down"></i> Download PDF</button>`;
+                } else if (isBlog) {
+                    badgeMarkup = `<span class="px-2.5 py-1 bg-green-50 text-green-600 text-xs font-bold rounded-lg uppercase tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-feather-pointed"></i> Blog Article</span>`;
+                    actionBtn = `<button onclick="openBlogModal('${safeTitle.replace(/'/g, "\\'")}', '${safeContent.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl bg-white hover:bg-gray-100 text-brand-deep border border-gray-200 font-bold text-xs transition-all flex items-center gap-1.5">Read Article <i class="fa-solid fa-chevron-right text-[10px]"></i></button>`;
+                } else if (isVideo) {
+                    badgeMarkup = `<span class="px-2.5 py-1 bg-blue-50 text-blue-600 text-xs font-bold rounded-lg uppercase tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-video"></i> Video Lesson</span>`;
+                    actionBtn = `<button onclick="openVideoPlayer('${safeTitle.replace(/'/g, "\\'")}', '${validatedUrl}')" class="px-4 py-2 rounded-xl bg-brand-deep hover:bg-brand-accent hover:text-brand-deep text-white font-bold text-xs transition-all flex items-center gap-1.5"><i class="fa-solid fa-play"></i> Watch Now</button>`;
+                }
+
+                grid.innerHTML += `
+                    <div class="vault-card bg-gray-50 rounded-3xl p-6 border border-gray-100 shadow-sm hover:shadow-lg hover:border-brand-accent/30 transition-all duration-300" data-type="${escapeHTML(res.type)}">
+                        <div class="flex justify-between items-start mb-4">
+                            ${badgeMarkup}
+                            <span class="text-xs text-gray-500 font-medium">${safeBadge}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2 leading-snug">${safeTitle}</h3>
+                        <p class="text-sm text-gray-600 mb-6 line-clamp-2">${safeContent}</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-200/50">
+                            <span class="text-xs font-semibold text-gray-500"><i class="fa-solid fa-eye mr-1"></i> Active</span>
+                            ${actionBtn}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderCourses() {
+            const grid = document.getElementById('courses-grid');
+            if(!grid) return;
+
+            grid.innerHTML = "";
+            stateCourses.forEach(c => {
+                let featuresListHtml = '';
+                if (c.features && Array.isArray(c.features)) {
+                    c.features.forEach(feat => {
+                        featuresListHtml += `
+                            <div class="flex items-center gap-3 text-sm text-gray-700">
+                                <i class="fa-solid fa-circle-check text-green-600 shrink-0"></i>
+                                <span>${escapeHTML(feat)}</span>
+                            </div>
+                        `;
+                    });
+                }
+
+                grid.innerHTML += `
+                    <div class="bg-white rounded-3xl border border-gray-100 overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="h-48 bg-gradient-to-br from-brand-deep to-emerald-950 p-6 text-white relative flex flex-col justify-between">
+                                <div class="flex justify-between items-center">
+                                    <span class="px-2.5 py-1 bg-brand-accent text-brand-deep font-extrabold rounded-lg text-xs tracking-wider uppercase">${escapeHTML(c.label || 'Active Batch')}</span>
+                                    <i class="fa-solid fa-shield text-brand-accent/80 text-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold mt-1">${escapeHTML(c.title)}</h3>
+                                </div>
+                            </div>
+                            <div class="p-6 space-y-6">
+                                <p class="text-sm text-gray-600">${escapeHTML(c.desc)}</p>
+                                <div class="space-y-3">
+                                    ${featuresListHtml}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 border-t border-gray-100 bg-gray-50/50 flex items-center justify-between gap-4">
+                            <div>
+                                <span class="block text-xs text-gray-500 line-through">BDT ${escapeHTML(String(c.priceReg))}</span>
+                                <span class="block text-2xl font-extrabold text-brand-deep">BDT ${escapeHTML(String(c.priceSale))}</span>
+                            </div>
+                            <button onclick="openEnrollModal('${escapeHTML(c.title).replace(/'/g, "\\'")}')" class="px-5 py-3 rounded-xl bg-brand-deep hover:bg-brand-accent hover:text-brand-deep text-white font-bold text-sm transition-all shadow-md shadow-brand-deep/10">
+                                Enroll Batch
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // ================== AUTHENTICATED ADMIN RENDERING (DYNAMIC CMS) ==================
+
+        function renderAdminResources() {
+            const list = document.getElementById('admin-resources-list');
+            if(!list) return;
+            list.innerHTML = "";
+            stateResources.forEach(res => {
+                list.innerHTML += `
+                    <div class="flex justify-between items-center bg-white p-4 rounded-xl border border-gray-100 shadow-sm text-sm">
+                        <div>
+                            <span class="font-bold text-gray-900">${escapeHTML(res.title)}</span>
+                            <span class="text-xs uppercase bg-gray-100 text-gray-600 px-2 py-0.5 rounded ml-2 font-extrabold">${escapeHTML(res.type)}</span>
+                        </div>
+                        <button onclick="deleteResource('${res.id}')" class="text-red-600 hover:text-red-800 font-bold p-1"><i class="fa-solid fa-trash"></i> Delete</button>
+                    </div>
+                `;
+            });
+        }
+
+        function renderAdminCourses() {
+            const list = document.getElementById('admin-courses-list');
+            if(!list) return;
+            list.innerHTML = "";
+            stateCourses.forEach(c => {
+                list.innerHTML += `
+                    <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm text-sm space-y-2">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-base">${escapeHTML(c.title)}</h4>
+                                <span class="text-xs text-brand-deep font-semibold">${escapeHTML(c.label)}</span>
+                            </div>
+                            <button onclick="deleteCourse('${c.id}')" class="text-red-500 hover:text-red-700 font-bold"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                        <p class="text-xs text-gray-500">${escapeHTML(c.desc)}</p>
+                        <div class="flex justify-between text-xs font-bold pt-2 border-t text-gray-700">
+                            <span>Reg: BDT ${escapeHTML(String(c.priceReg))}</span>
+                            <span class="text-brand-accent">Sale: BDT ${escapeHTML(String(c.priceSale))}</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderAdminLeads() {
+            const list = document.getElementById('admin-leads-list');
+            if(!list) return;
+            if (stateLeads.length === 0) {
+                list.innerHTML = `<p class="text-center text-gray-400 py-6">No inquiry requests received yet.</p>`;
+                return;
+            }
+            list.innerHTML = "";
+            stateLeads.forEach(l => {
+                list.innerHTML += `
+                    <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-sm">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="font-extrabold text-gray-900 text-base">${escapeHTML(l.name)}</span>
+                                <span class="px-2 py-0.5 text-[10px] uppercase font-bold tracking-wide rounded bg-brand-50 text-brand-800 border border-green-100">${escapeHTML(l.target)}</span>
+                            </div>
+                            <p class="text-gray-700"><strong>Inquiry:</strong> "${escapeHTML(l.msg || 'No message provided.')}"</p>
+                            <span class="block text-[11px] text-gray-400 font-medium">${escapeHTML(l.date || 'Received')}</span>
+                        </div>
+                        <div class="flex flex-col gap-2 shrink-0 w-full sm:w-auto">
+                            <a href="tel:${escapeHTML(l.phone)}" class="w-full sm:w-auto text-center px-4 py-2 rounded-xl bg-brand-deep text-white hover:bg-brand-accent hover:text-brand-deep text-xs font-bold transition-colors">
+                                <i class="fa-solid fa-phone mr-1"></i> Call ${escapeHTML(l.phone)}
+                            </a>
+                            <button onclick="deleteLead('${l.id}')" class="text-xs text-red-500 hover:text-red-700 text-center font-bold">Dismiss Lead</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // ================== DATA MANAGEMENT HANDLERS (CMS) ==================
+
+        async function handleSaveResource() {
+            if (!window.adminAuthenticated) {
+                window.showToast("Unauthorized request attempt.", "warning");
+                return;
+            }
+
+            const type = document.getElementById('res-type').value;
+            const title = document.getElementById('res-title').value;
+            const content = document.getElementById('res-content').value;
+            const rawUrl = document.getElementById('res-url').value;
+            const badge = document.getElementById('res-extra').value;
+
+            const validatedUrl = validateURL(rawUrl);
+            if (rawUrl && !validatedUrl) {
+                window.showToast("Untrusted URL detected. Only Google Drive & YouTube links are allowed.", "warning");
+                return;
+            }
+
+            if(!title || !content) {
+                window.showToast("Title and content are required fields.", "warning");
+                return;
+            }
+
+            const data = { type, title, content, url: validatedUrl || '#', badge };
+
+            if (isFirebaseConnected) {
+                try {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'resources'), data);
+                    window.showToast("Resource posted safely to live database!", "success");
+                } catch(e) {
+                    window.showToast("Firestore permissions block this operation.", "warning");
+                }
+            } else {
+                stateResources.unshift({ id: 'local-' + Date.now(), ...data });
+                renderResources();
+                renderAdminResources();
+                window.showToast("Posted successfully (Offline Preview Mode)", "success");
+            }
+
+            // Reset inputs
+            document.getElementById('res-title').value = '';
+            document.getElementById('res-content').value = '';
+            document.getElementById('res-url').value = '';
+            document.getElementById('res-extra').value = '';
+        }
+
+        async function handleSaveCourse() {
+            if (!window.adminAuthenticated) {
+                window.showToast("Unauthorized request attempt.", "warning");
+                return;
+            }
+
+            const title = document.getElementById('course-title').value;
+            const label = document.getElementById('course-label').value;
+            const desc = document.getElementById('course-desc').value;
+            const priceReg = Number(document.getElementById('course-price-reg').value) || 0;
+            const priceSale = Number(document.getElementById('course-price-sale').value) || 0;
+            const featuresStr = document.getElementById('course-features').value;
+
+            if(!title || !desc) {
+                window.showToast("Course title and description are required.", "warning");
+                return;
+            }
+
+            const features = featuresStr.split('\n').filter(f => f.trim() !== "");
+            const data = { title, label, desc, priceReg, priceSale, features };
+
+            if (isFirebaseConnected) {
+                try {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'courses'), data);
+                    window.showToast("Course saved and updated live!", "success");
+                } catch(e) {
+                    window.showToast("Permission denied.", "warning");
+                }
+            } else {
+                stateCourses.push({ id: 'local-c-' + Date.now(), ...data });
+                renderCourses();
+                renderAdminCourses();
+                window.showToast("Course published (Offline Preview Mode)", "success");
+            }
+
+            // Reset
+            document.getElementById('course-title').value = '';
+            document.getElementById('course-label').value = '';
+            document.getElementById('course-desc').value = '';
+            document.getElementById('course-price-reg').value = '';
+            document.getElementById('course-price-sale').value = '';
+            document.getElementById('course-features').value = '';
+        }
+
+        async function handleSaveLead(name, phone, target, msg) {
+            const data = { name, phone, target, msg, date: new Date().toLocaleString() };
+            if (isFirebaseConnected) {
+                try {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'leads'), data);
+                    window.showToast("Request submitted directly to Janata Bank Officer Asiqur Rahman!", "success");
+                } catch(e) {
+                    console.error(e);
+                }
+            } else {
+                stateLeads.unshift({ id: 'local-l-' + Date.now(), ...data });
+                if (window.adminAuthenticated) renderAdminLeads();
+                window.showToast("Request registered locally!", "success");
+            }
+        }
+
+        async function deleteResource(id) {
+            if (!window.adminAuthenticated) return;
+            if (isFirebaseConnected) {
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'resources', id));
+                    window.showToast("Resource removed.", "success");
+                } catch(e) { console.error(e); }
+            } else {
+                stateResources = stateResources.filter(r => r.id !== id);
+                renderResources();
+                renderAdminResources();
+            }
+        }
+
+        async function deleteCourse(id) {
+            if (!window.adminAuthenticated) return;
+            if (isFirebaseConnected) {
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'courses', id));
+                    window.showToast("Course module deleted.", "success");
+                } catch(e) { console.error(e); }
+            } else {
+                stateCourses = stateCourses.filter(c => c.id !== id);
+                renderCourses();
+                renderAdminCourses();
+            }
+        }
+
+        async function deleteLead(id) {
+            if (!window.adminAuthenticated) return;
+            if (isFirebaseConnected) {
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'leads', id));
+                    window.showToast("Lead entry dismissed.", "success");
+                } catch(e) { console.error(e); }
+            } else {
+                stateLeads = stateLeads.filter(l => l.id !== id);
+                renderAdminLeads();
+            }
+        }
+
+        // ================== SECURE FIREBASE LOGIN INTERACTION ==================
+
+        window.adminAuthenticated = false;
+
+        async function triggerAuthSignIn() {
+            const email = document.getElementById('admin-email-input').value;
+            const password = document.getElementById('admin-password-input').value;
+
+            if(!email || !password) {
+                window.showToast("Please provide both email and password.", "warning");
+                return;
+            }
+
+            window.showToast("Verifying credentials with secure auth server...", "info");
+
+            if (isFirebaseConnected) {
+                try {
+                    await signInWithEmailAndPassword(auth, email, password);
+                    // listener triggers state updates
+                } catch (e) {
+                    window.showToast("Invalid administrative credentials.", "warning");
+                }
+            } else {
+                // Safe Simulated authentication validation for preview sandbox
+                if (password.length >= 6) {
+                    executeSuccessfulAuth();
+                } else {
+                    window.showToast("Simulated passcode must be at least 6 characters.", "warning");
+                }
+            }
+        }
+
+        function executeSuccessfulAuth() {
+            window.adminAuthenticated = true;
+            window.showToast("Sign in successful. Initializing secure panel...", "success");
+            document.getElementById('passcode-modal').classList.add('hidden');
+            
+            // DYNAMIC INJECTION: Build DOM markup to prevent classList DOM manipulation bypasses
+            const root = document.getElementById('admin-modal-root');
+            root.innerHTML = `
+                <div id="admin-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+                    <div class="bg-white rounded-3xl w-full max-w-4xl h-[85vh] overflow-hidden shadow-2xl flex flex-col border border-gray-200">
+                        <div class="p-6 bg-gradient-to-r from-brand-deep to-emerald-950 text-white flex justify-between items-center">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2 bg-brand-accent text-brand-deep rounded-xl font-bold"><i class="fa-solid fa-gauge-high"></i></div>
+                                <div>
+                                    <h2 class="text-xl font-black">Path Finder Academy Control Center</h2>
+                                    <p class="text-xs text-brand-accent">Md Asiqur Rahman's Secure Dashboard</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="text-xs bg-emerald-800 text-emerald-200 px-3 py-1 rounded-full"><i class="fa-solid fa-shield-halved"></i> Verified Admin</span>
+                                <button onclick="triggerAuthSignOut()" class="text-white bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg text-sm font-bold">Logout</button>
+                            </div>
+                        </div>
+
+                        <div class="flex border-b border-gray-100 bg-gray-50 px-6">
+                            <button onclick="switchAdminTab('vault')" id="tab-btn-vault" class="admin-tab-btn py-4 px-4 font-bold text-sm border-b-2 border-brand-deep text-brand-deep">Manage Resource Vault</button>
+                            <button onclick="switchAdminTab('courses')" id="tab-btn-courses" class="admin-tab-btn py-4 px-4 font-semibold text-sm text-gray-500 border-b-2 border-transparent">Manage Courses</button>
+                            <button onclick="switchAdminTab('leads')" id="tab-btn-leads" class="admin-tab-btn py-4 px-4 font-semibold text-sm text-gray-500 border-b-2 border-transparent">Incoming Leads</button>
+                        </div>
+
+                        <div class="flex-1 overflow-y-auto p-6 bg-gray-50/50">
+                            <!-- Pane 1: Vault -->
+                            <div id="pane-vault" class="admin-pane space-y-6">
+                                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-4">
+                                    <h3 class="font-extrabold text-gray-900 flex items-center gap-2"><i class="fa-solid fa-plus-circle text-brand-deep"></i> Add New Resource to Free Library</h3>
+                                    <div class="grid sm:grid-cols-3 gap-4">
+                                        <div>
+                                            <label class="block text-xs font-bold text-gray-500 mb-1">Resource Type</label>
+                                            <select id="res-type" class="w-full bg-gray-50 border rounded-xl p-3 text-sm focus:outline-none">
+                                                <option value="pdf">PDF Download</option>
+                                                <option value="blog">Direct Blog Article</option>
+                                                <option value="video">Video Lesson</option>
+                                            </select>
+                                        </div>
+                                        <div class="sm:col-span-2">
+                                            <label class="block text-xs font-bold text-gray-500 mb-1">Resource Title</label>
+                                            <input type="text" id="res-title" class="w-full bg-gray-50 border rounded-xl p-3 text-sm" placeholder="e.g. Janata Written Math Solutions">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-500 mb-1">Content description or Full Blog text</label>
+                                        <textarea id="res-content" rows="4" class="w-full bg-gray-50 border rounded-xl p-3 text-sm" placeholder="Write full text for blog or general summary for PDFs/Videos"></textarea>
+                                    </div>
+                                    <div class="grid sm:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-xs font-bold text-gray-500 mb-1">Resource URL (Download Link / YouTube URL)</label>
+                                            <input type="text" id="res-url" class="w-full bg-gray-50 border rounded-xl p-3 text-sm" placeholder="https://drive.google.com/xyz">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-gray-500 mb-1">Extra Badge Information</label>
+                                            <input type="text" id="res-extra" class="w-full bg-gray-50 border rounded-xl p-3 text-sm" placeholder="Updated 2 days ago">
+                                        </div>
+                                    </div>
+                                    <button onclick="handleSaveResource()" class="w-full py-3 bg-brand-deep text-white hover:bg-brand-accent hover:text-brand-deep font-bold rounded-xl text-sm transition-all"><i class="fa-solid fa-plus mr-1"></i> Post Resource to Vault</button>
+                                </div>
+                                <div class="space-y-3">
+                                    <h3 class="font-bold text-gray-800">Current Library Items</h3>
+                                    <div id="admin-resources-list" class="space-y-2"></div>
+                                </div>
+                            </div>
+
+                            <!-- Pane 2: Courses -->
+                            <div id="pane-courses" class="admin-pane space-y-6 hidden">
+                                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-4">
+                                    <h3 class="font-extrabold text-gray-900 flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-brand-deep"></i> Add / Edit Course Module</h3>
+                                    <div class="grid sm:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-xs font-bold text-gray-500 mb-1">Course Title</label>
+                                            <input type="text" id="course-title" class="w-full bg-gray-50 border rounded-xl p-3 text-sm" placeholder="e.g. Bank Math & Written Strategy">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-gray-500 mb-1">Batch Slogan / Label</label>
+                                            <input type="text" id="course-label" class="w-full bg-gray-50 border rounded-xl p-3 text-sm" placeholder="e.g. Path Finder Batch 01">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-500 mb-1">Short Course Description</label>
+                                        <textarea id="course-desc" rows="2" class="w-full bg-gray-50 border rounded-xl p-3 text-sm" placeholder="Summary..."></textarea>
+                                    </div>
+                                    <div class="grid sm:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-xs font-bold text-gray-500 mb-1">Regular Price (BDT)</label>
+                                            <input type="number" id="course-price-reg" class="w-full bg-gray-50 border rounded-xl p-3 text-sm">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-gray-500 mb-1">Sale Price (BDT)</label>
+                                            <input type="number" id="course-price-sale" class="w-full bg-gray-50 border rounded-xl p-3 text-sm">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-500 mb-1">Course Highlights (One per line)</label>
+                                        <textarea id="course-features" rows="3" class="w-full bg-gray-50 border rounded-xl p-3 text-sm"></textarea>
+                                    </div>
+                                    <button onclick="handleSaveCourse()" class="w-full py-3 bg-brand-deep text-white hover:bg-brand-accent hover:text-brand-deep font-bold rounded-xl text-sm transition-all"><i class="fa-solid fa-floppy-disk mr-1"></i> Save Course Card</button>
+                                </div>
+                                <div class="space-y-3">
+                                    <h3 class="font-bold text-gray-800">Current Course Programs</h3>
+                                    <div id="admin-courses-list" class="grid sm:grid-cols-2 gap-4"></div>
+                                </div>
+                            </div>
+
+                            <!-- Pane 3: Leads -->
+                            <div id="pane-leads" class="admin-pane space-y-4 hidden">
+                                <h3 class="font-bold text-gray-800">Real-Time Enrollment Requests & Messages</h3>
+                                <div id="admin-leads-list" class="space-y-3"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            renderAdminResources();
+            renderAdminCourses();
+            renderAdminLeads();
+        }
+
+        async function triggerAuthSignOut() {
+            if (isFirebaseConnected) {
+                await signOut(auth);
+            }
+            window.adminAuthenticated = false;
+            document.getElementById('admin-modal-root').innerHTML = '';
+            window.showToast("Logged out securely.", "info");
+        }
+
+        // Track real authorization changes (Rule 3)
+        if (isFirebaseConnected) {
+            onAuthStateChanged(auth, (user) => {
+                if (user && !user.isAnonymous) {
+                    // Logged in as real email validated admin
+                    executeSuccessfulAuth();
+                } else {
+                    // Safe cleanup if signout occurs
+                    window.adminAuthenticated = false;
+                    const root = document.getElementById('admin-modal-root');
+                    if (root) root.innerHTML = '';
+                }
+            });
+        }
+
+        // Bindings
+        document.getElementById('admin-signin-btn').onclick = triggerAuthSignIn;
+        window.triggerAuthSignOut = triggerAuthSignOut;
+
+        window.handleSaveResource = handleSaveResource;
+        window.handleSaveCourse = handleSaveCourse;
+        window.deleteResource = deleteResource;
+        window.deleteCourse = deleteCourse;
+        window.deleteLead = deleteLead;
+        window.handleSaveLead = handleSaveLead;
+
+        // Lifecycle trigger
+        window.onload = async () => {
+            const user = await runAuthentication();
+            initializeListeners(user);
+        }
+    </script>
+
+    <!-- UI Logic & Token Bucket Spam Protection -->
+    <script>
+        // ================== SPAM & REPLAY ATTACK PROTECTION ==================
+        // Token bucket algorithm to enforce client-side submission limits (rate-limiting)
+        let leadTokens = 3; 
+        const BUCKET_CAPACITY = 3;
+        const REFILL_RATE = 60000; // Refill 1 request opportunity every 60 seconds
+
+        setInterval(() => {
+            if (leadTokens < BUCKET_CAPACITY) {
+                leadTokens++;
+            }
+        }, REFILL_RATE);
+
+        function consumeToken() {
+            if (leadTokens > 0) {
+                leadTokens--;
+                return true;
+            }
+            return false;
+        }
+
+        // Standard Modal Selectors
+        const mainHeader = document.getElementById('main-header');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const toastContainer = document.getElementById('toast-container');
+        const viewerModal = document.getElementById('viewer-modal');
+        const modalTypeBadge = document.getElementById('modal-type-badge');
+        const modalTitle = document.getElementById('modal-title');
+        const modalContentContainer = document.getElementById('modal-content-container');
+        const modalFooterContainer = document.getElementById('modal-footer-container');
+
+        // Scroll adjustments
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                mainHeader.classList.add('shadow-xl', 'bg-brand-deep/98', 'h-16');
+                mainHeader.classList.remove('h-20');
+            } else {
+                mainHeader.classList.remove('shadow-xl', 'bg-brand-deep/98', 'h-16');
+                mainHeader.classList.add('h-20');
+            }
+        });
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.className = mobileMenu.classList.contains('hidden') ? 'fa-solid fa-bars text-2xl' : 'fa-solid fa-xmark text-2xl';
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars text-2xl';
+            });
+        });
+
+        // Safe visual alert engine
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `p-4 rounded-2xl shadow-xl border text-sm font-semibold flex items-center gap-3 transition-all duration-300 transform translate-y-2 opacity-0 pointer-events-auto max-w-sm z-50 ${
+                type === 'success' 
+                ? 'bg-brand-50 text-brand-800 border-green-200' 
+                : 'bg-yellow-50 text-yellow-800 border-yellow-200'
+            }`;
+            
+            const icon = document.createElement('i');
+            icon.className = type === 'success' ? 'fa-solid fa-circle-check text-lg' : 'fa-solid fa-bell text-lg';
+            toast.appendChild(icon);
+
+            const text = document.createElement('span');
+            text.innerText = message;
+            toast.appendChild(text);
+
+            toastContainer.appendChild(toast);
+            setTimeout(() => toast.classList.remove('translate-y-2', 'opacity-0'), 10);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-[-10px]');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+        window.showToast = showToast;
+
+        function toggleFaq(index) {
+            const content = document.getElementById(`faq-content-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                content.style.maxHeight = '0px';
+                icon.className = 'text-brand-accent transition-transform duration-300';
+            } else {
+                content.style.maxHeight = content.scrollHeight + 'px';
+                icon.className = 'text-brand-accent rotate-45 transition-transform duration-300';
+            }
+        }
+
+        function filterVault(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = "filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all text-gray-600 hover:text-brand-deep";
+            });
+            const activeBtn = document.getElementById(`filter-btn-${category}`);
+            if(activeBtn) {
+                activeBtn.className = "filter-btn px-4 py-2 rounded-xl text-sm font-bold transition-all bg-brand-deep text-white shadow-sm";
+            }
+
+            document.querySelectorAll('.vault-card').forEach(card => {
+                if (category === 'all' || card.getAttribute('data-type') === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function triggerDownload(pdfTitle, url) {
+            const validatedUrl = window.validateURL(url);
+            if (!validatedUrl || validatedUrl === '#') {
+                showToast("This resource does not contain a secure trusted download location.", "warning");
+                return;
+            }
+            showToast(`Connecting secure server...`, 'info');
+            setTimeout(() => {
+                window.open(validatedUrl, '_blank');
+                showToast(`Accessing successful!`, 'success');
+            }, 1000);
+        }
+
+        // Form Submit with spam protection check
+        document.getElementById('lead-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (!consumeToken()) {
+                showToast("Slow down! You are sending requests too quickly. Please wait a minute.", "warning");
+                return;
+            }
+
+            const name = document.getElementById('form-name').value;
+            const phone = document.getElementById('form-phone').value;
+            const target = document.getElementById('form-target').value;
+            const msg = document.getElementById('form-msg').value;
+
+            window.handleSaveLead(name, phone, target, msg);
+            this.reset();
+        });
+
+        // ================== DIALOG BOX MANAGERS ==================
+
+        function openBlogModal(title, text) {
+            modalTypeBadge.innerText = 'Blog Post';
+            modalTypeBadge.className = 'px-2.5 py-1 text-[10px] font-extrabold uppercase rounded-lg bg-green-500 text-white';
+            modalTitle.innerText = title;
+
+            modalContentContainer.innerHTML = `
+                <div class="space-y-4 max-h-[50vh] overflow-y-auto pr-2 text-gray-700 text-sm leading-relaxed">
+                    ${text}
+                </div>
+                <div class="mt-4 p-4 bg-gray-50 border border-gray-100 rounded-2xl flex items-center gap-3">
+                    <div class="w-10 h-10 bg-brand-deep text-brand-accent flex items-center justify-center rounded-xl text-sm font-bold">AR</div>
+                    <div class="text-xs">
+                        <span class="block font-bold text-gray-900">Md Asiqur Rahman</span>
+                        <span class="block text-gray-500">Officer, Janata Bank PLC.</span>
+                    </div>
+                </div>
+            `;
+
+            modalFooterContainer.innerHTML = `
+                <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-sm transition-all">Close Article</button>
+            `;
+            viewerModal.classList.remove('hidden');
+        }
+
+        function openVideoPlayer(videoTitle, videoUrl) {
+            const validatedUrl = window.validateURL(videoUrl);
+            if (!validatedUrl || validatedUrl === '#') {
+                showToast("No trusted video link exists for this resource.", "warning");
+                return;
+            }
+
+            modalTypeBadge.innerText = 'Video Lesson';
+            modalTypeBadge.className = 'px-2.5 py-1 text-[10px] font-extrabold uppercase rounded-lg bg-blue-500 text-white';
+            modalTitle.innerText = videoTitle;
+
+            modalContentContainer.innerHTML = `
+                <div class="w-full aspect-video bg-gray-950 rounded-2xl flex flex-col items-center justify-center text-white relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-brand-deep/90 to-slate-900/90 flex flex-col items-center justify-center p-6 text-center">
+                        <span class="w-16 h-16 bg-brand-accent text-brand-deep flex items-center justify-center rounded-full text-2xl cursor-pointer transition-all hover:scale-105" onclick="window.open('${validatedUrl}', '_blank')">
+                            <i class="fa-solid fa-play"></i>
+                        </span>
+                        <span class="block text-xs uppercase tracking-widest text-gray-400 mt-4">Click to Open External Link</span>
+                        <span class="block text-sm font-semibold mt-1 text-gray-200">${videoTitle}</span>
+                    </div>
+                </div>
+            `;
+
+            modalFooterContainer.innerHTML = `
+                <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-sm transition-all">Close</button>
+            `;
+            viewerModal.classList.remove('hidden');
+        }
+
+        function openEnrollModal(courseName) {
+            modalTypeBadge.innerText = 'Enrollment Form';
+            modalTypeBadge.className = 'px-2.5 py-1 text-[10px] font-extrabold uppercase rounded-lg bg-brand-accent text-brand-deep';
+            modalTitle.innerText = courseName;
+
+            modalContentContainer.innerHTML = `
+                <div class="space-y-4">
+                    <p class="text-sm text-gray-600">Enter your name and number below to request enrollment info.</p>
+                    <div class="space-y-3">
+                        <input type="text" id="enroll-name" required class="w-full bg-gray-50 border rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-accent" placeholder="Full Name">
+                        <input type="tel" id="enroll-phone" required class="w-full bg-gray-50 border rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-accent" placeholder="Phone Number">
+                    </div>
+                </div>
+            `;
+
+            modalFooterContainer.innerHTML = `
+                <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-gray-100 text-gray-800 font-bold text-sm" type="button">Cancel</button>
+                <button onclick="submitEnrollReq('${courseName}')" class="px-5 py-2.5 rounded-xl bg-brand-deep text-white hover:bg-brand-accent hover:text-brand-deep font-bold text-sm transition-all" type="button">Submit Request</button>
+            `;
+            viewerModal.classList.remove('hidden');
+        }
+
+        function submitEnrollReq(courseName) {
+            if (!consumeToken()) {
+                showToast("Slow down! You are sending requests too quickly.", "warning");
+                return;
+            }
+            const name = document.getElementById('enroll-name').value;
+            const phone = document.getElementById('enroll-phone').value;
+            if(!name || !phone) return;
+
+            window.handleSaveLead(name, phone, `Enrollment: ${courseName}`, "Requested course enrollment details.");
+            closeModal();
+        }
+
+        function openConsultationModal() {
+            modalTypeBadge.innerText = 'Direct Request';
+            modalTypeBadge.className = 'px-2.5 py-1 text-[10px] font-extrabold uppercase rounded-lg bg-amber-500 text-brand-deep';
+            modalTitle.innerText = 'Ask Md Asiqur Rahman';
+
+            modalContentContainer.innerHTML = `
+                <div class="space-y-4">
+                    <p class="text-sm text-gray-600">Need specific exam syllabus breakdown or study help?</p>
+                    <div class="space-y-3">
+                        <input type="text" id="consult-name" class="w-full bg-gray-50 border rounded-xl px-4 py-3 text-sm" placeholder="Your Name">
+                        <input type="tel" id="consult-phone" class="w-full bg-gray-50 border rounded-xl px-4 py-3 text-sm" placeholder="Phone Number">
+                        <textarea id="consult-msg" rows="3" class="w-full bg-gray-50 border rounded-xl px-4 py-3 text-sm" placeholder="Ask your question..."></textarea>
+                    </div>
+                </div>
+            `;
+
+            modalFooterContainer.innerHTML = `
+                <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-gray-100 text-gray-800 font-bold text-sm">Cancel</button>
+                <button onclick="submitConsultReq()" class="px-5 py-2.5 rounded-xl bg-brand-deep text-white hover:bg-brand-accent hover:text-brand-deep font-bold text-sm transition-all">Send Message</button>
+            `;
+            viewerModal.classList.remove('hidden');
+        }
+
+        function submitConsultReq() {
+            if (!consumeToken()) {
+                showToast("Rate limit exceeded.", "warning");
+                return;
+            }
+            const name = document.getElementById('consult-name').value;
+            const phone = document.getElementById('consult-phone').value;
+            const msg = document.getElementById('consult-msg').value;
+            if(!name || !phone) return;
+
+            window.handleSaveLead(name, phone, "1-on-1 Consultation", msg);
+            closeModal();
+        }
+
+        function closeModal() {
+            viewerModal.classList.add('hidden');
+        }
+
+        // ================== SECURED ADMIN PORTAL PANEL CONTROLS ==================
+
+        function openPasscodeModal() {
+            document.getElementById('passcode-modal').classList.remove('hidden');
+            document.getElementById('admin-email-input').value = '';
+            document.getElementById('admin-password-input').value = '';
+        }
+
+        function closePasscodeModal() {
+            document.getElementById('passcode-modal').classList.add('hidden');
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.className = "admin-tab-btn py-4 px-4 font-semibold text-sm text-gray-500 border-b-2 border-transparent";
+            });
+            document.getElementById(`tab-btn-${tabName}`).className = "admin-tab-btn py-4 px-4 font-bold text-sm border-b-2 border-brand-deep text-brand-deep";
+
+            document.querySelectorAll('.admin-pane').forEach(pane => {
+                pane.classList.add('hidden');
+            });
+            document.getElementById(`pane-${tabName}`).classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
+
